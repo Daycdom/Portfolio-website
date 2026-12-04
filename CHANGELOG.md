@@ -3,6 +3,12 @@
 Newest first. Add a line here whenever something changes on the site.
 
 
+## Dec 4, 2026
+
+- Added the Boutique Storefront & Seller Studio project (private repo) with sub-cards, verifiable stats, and a code walkthrough link
+- Projects can set `privateNote` to replace the default "Source code is private for now" line
+
+
 ## Nov 4, 2026
 
 - Content refreshed from the latest resume; About highlights now sit in one sideways-scrolling row
