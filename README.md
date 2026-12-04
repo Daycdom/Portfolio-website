@@ -26,7 +26,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for a dated history of changes to the site.
 All of these are edits to `js/data.js`:
 
 - **New project:** copy an existing entry in `projects`. A new `category` gets its own filter button automatically
-- **Attach a repo to a project:** add `repo: "repo-name"`. The repo's card shows up in that project's Details instead of under Public repos. While the repo is private, the card says so instead of linking to a 404
+- **Attach a repo to a project:** add `repo: "repo-name"`. The repo's card shows up in that project's Details instead of under Public repos. While the repo is private, the card says so instead of linking to a 404. Add `privateNote: "..."` to change that line, e.g. for code that will stay private
 - **Hide repos:** list names in `github.exclude`, or prefixes in `github.excludePrefixes` (currently `"CS"` for coursework)
 - **Sub-cards:** give a project `parts: [...]` (each with `name`, `description`, `stack`, `details`). They show inside its Details and are listed on the closed card
 - **New job:** add it to the top of `experience`

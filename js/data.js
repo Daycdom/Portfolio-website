@@ -93,9 +93,86 @@ const PORTFOLIO = {
   // A bigger project can have parts: [...] (name, description, stack,
   // details). Each one shows as its own small card inside Details.
   //
+  // Code that's staying private can set privateNote: "..." to replace the
+  // default "Source code is private for now" line on its repo slot.
+  //
   // Order: most impressive first. Repo cards follow the same order since
   // they sit inside their project.
   projects: [
+    {
+      name: "Boutique Storefront & Seller Studio",
+      category: "Software",
+      status: "In development",
+      stack: ["JavaScript", "Cloudflare Workers", "D1 (SQL)", "Stripe", "Shippo", "Gemini API"],
+      description:
+        "Full-stack shop and back-office for a one-person vintage resale business: AI-assisted " +
+        "listings, cross-posting help, checkout with automatic shipping labels, and a fully themeable storefront.",
+      details: [
+        "Built for a real small seller as a cheaper, more flexible alternative to a monthly-fee shop platform.",
+        "Every customer-facing feature ships switched off, so the owner turns each one on from the studio when ready.",
+        "Security first: parameterized SQL throughout, CSRF/same-origin checks, rate limits and lockouts, encrypted stored keys, security headers, and a written review on every change.",
+        "Proof (private repo, Nov 29 - Dec 4, 2026): 37 pull requests, 28 merged; 130+ commits; ~30,000 lines added across ~200 files.",
+      ],
+      links: [
+        { label: "Ask for a code walkthrough", url: "mailto:dominic.cauduverger@gmail.com?subject=Boutique%20project%20code%20walkthrough" },
+        // { label: "Live site", url: "" },   // add once it launches
+      ],
+      repo: "Moniques-botique",
+      privateNote: "Private client code. Walkthrough or read-only access on request",
+
+      parts: [
+        {
+          name: "Listing Studio & AI Autofill",
+          description: "Owner-only studio for creating and managing listings, with AI that reads every photo and drafts the listing.",
+          stack: ["Gemini API", "Cloudflare R2", "Vanilla JS"],
+          details: [
+            "Sends up to 8 photos server-side to Gemini to suggest title, description, brand, size, category and price; never overwrites typed fields, and each fill can be undone.",
+            "Drafts, bulk actions, photo reorder and cover pick, sold history, and resized grid copies for fast pages.",
+            "Handles varied stock (clothing, accessories, makeup, electronics) with editable listing types.",
+          ],
+        },
+        {
+          name: "Cross-Posting Assist",
+          description: "Keeps the site as the source of truth and helps post the same piece to other resale marketplaces.",
+          stack: ["eBay API", "Etsy API", "Cron Worker"],
+          details: [
+            "Researched which marketplaces allow listing by API (only eBay and Etsy) and built copy-ready posting kits for the rest instead of ToS-breaking bots.",
+            "A scheduled Worker checks linked listings every 15 minutes and alerts the owner by email, text or web push when a piece sells elsewhere.",
+            "Generates Instagram images with optional QR codes and printable price tags, all client-side.",
+          ],
+        },
+        {
+          name: "Checkout, Orders & Shipping",
+          description: "Hosted checkout with labels bought automatically on payment, and an orders board to pack and ship.",
+          stack: ["Stripe Checkout", "Shippo", "Webhooks"],
+          details: [
+            "Shipping by flat fee, weight, or seller-paid, with per-piece overrides, Priority upgrade, and local pickup.",
+            "Race-safe checkout: first paid order wins and late duplicates are refunded automatically.",
+            "Make-an-offer with automatic limits, holds, favorites and waitlist, a shopping bag with a bundle deal, returns, and packing slips.",
+          ],
+        },
+        {
+          name: "Design System & Themes",
+          description: "Flowery mid-century design system the owner can restyle without touching code.",
+          stack: ["CSS (OKLCH)", "Design Tokens", "Motion"],
+          details: [
+            "OKLCH color tokens with a layered dark mode, accessible touch targets, and motion rules for every interaction.",
+            "10 curated palettes, a palette mixer, background photo library with palette suggestions, and decoration styles with color pickers.",
+            "Shop name, announcement bar, about, links and policies are all editable from the studio.",
+          ],
+        },
+        {
+          name: "Sign-In & Security",
+          description: "Owner sign-in with optional two-step verification and encrypted service settings.",
+          stack: ["TOTP 2FA", "AES-GCM", "PBKDF2"],
+          details: [
+            "Authenticator-app 2FA with recovery codes and escalating lockouts on wrong codes.",
+            "Service API keys managed from the studio, encrypted at rest, with a re-entered password to change them.",
+          ],
+        },
+      ],
+    },
+
     {
       name: "Self-Hosted Homelab",
       category: "Infrastructure",

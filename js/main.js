@@ -162,7 +162,7 @@
                     `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)}</div>` : ""}
 
                   ${p.repo ? `
-                    <div class="repo-slot" data-repo="${esc(p.repo)}">
+                    <div class="repo-slot" data-repo="${esc(p.repo)}"${p.privateNote ? ` data-private-note="${esc(p.privateNote)}"` : ""}>
                       <div class="card__links">
                         <a href="https://github.com/${esc(github.user)}/${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>
                       </div>
@@ -460,13 +460,14 @@
     // fill the project slots, swapping the plain link for a full card.
     // GitHub only lists public repos, so one that isn't in the list is
     // still private - say so instead of linking to a 404. Once it goes
-    // public the card shows up on its own.
+    // public the card shows up on its own. A project can swap in its own
+    // wording with privateNote (e.g. code that will stay private for good).
     slots.forEach((slot) => {
       // case-insensitive, so "sidelight" still matches "Sidelight"
       const r = repos.find((r) => r.name.toLowerCase() === slot.dataset.repo.toLowerCase());
       slot.innerHTML = r
         ? repoCard(r, "card--nested")
-        : `<p class="repo-private">Source code is private for now</p>`;
+        : `<p class="repo-private">${esc(slot.dataset.privateNote || "Source code is private for now")}</p>`;
     });
 
     if (!grid) return;
