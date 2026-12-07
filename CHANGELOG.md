@@ -3,6 +3,11 @@
 Newest first. Add a line here whenever something changes on the site.
 
 
+## Dec 7, 2026
+
+- New Software project card, placed after the Homelab
+
+
 ## Nov 4, 2026
 
 - Content refreshed from the latest resume; About highlights now sit in one sideways-scrolling row
