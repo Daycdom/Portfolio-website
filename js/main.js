@@ -79,6 +79,26 @@
       </a>
     </article>`;
 
+  // Progress bar near the bottom of a project card, from
+  // progress: 0-100 in data.js. No progress field = no bar.
+  // Numbers outside 0-100 get clamped so a typo can't break the layout.
+  const progressBar = (p) => {
+    if (typeof p.progress !== "number") return "";
+
+    const pct = Math.max(0, Math.min(100, Math.round(p.progress)));
+
+    return `
+      <div class="progress" role="progressbar" aria-label="${esc(p.name)} progress"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+        <div class="progress__label">
+          <span>Progress</span><span>${pct}%</span>
+        </div>
+        <div class="progress__track">
+          <div class="progress__fill" style="width: ${pct}%"></div>
+        </div>
+      </div>`;
+  };
+
   // GitHub / LinkedIn row. skips anything without a url, and
   // returns nothing at all if none are filled in
   const socials = (profile) => {
@@ -167,8 +187,11 @@
                         <a href="https://github.com/${esc(github.user)}/${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>
                       </div>
                     </div>` : ""}
-                </div>
+                </div>` : ""}
 
+              ${progressBar(p)}
+
+              ${hasMore ? `
                 <button class="toggle" aria-expanded="false" aria-controls="${id}">
                   <span>Details</span><span class="toggle__icon" aria-hidden="true">+</span>
                 </button>` : ""}

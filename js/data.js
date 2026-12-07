@@ -90,6 +90,9 @@ const PORTFOLIO = {
   // That puts a GitHub link in the card's Details and takes the repo out
   // of the Public repos section so it isn't listed twice.
   //
+  // progress: 0-100 draws a bar above the Details button. Leave it out
+  // and the card just has no bar.
+  //
   // A bigger project can have parts: [...] (name, description, stack,
   // details). Each one shows as its own small card inside Details.
   //
@@ -100,6 +103,7 @@ const PORTFOLIO = {
       name: "Self-Hosted Homelab",
       category: "Infrastructure",
       status: "Running",
+      progress: 100,   // complete, still adding to it
       stack: ["Proxmox", "Docker", "Tailscale", "Linux"],
       description:
         "Proxmox host running 5+ concurrent services, reached through a VPS relay that hides the home IP.",
@@ -147,6 +151,7 @@ const PORTFOLIO = {
       name: "Monique's Boutique",
       category: "Software",
       status: "In development",
+      progress: 80,
       stack: ["JavaScript", "Cloudflare Pages", "D1 (SQL)", "Stripe", "Gemini API"],
       description:
         "Online storefront and seller studio for a thrift and vintage boutique, with 80+ API endpoints on Cloudflare Pages, D1, and R2.",
@@ -162,6 +167,7 @@ const PORTFOLIO = {
       name: "Sidelight",
       category: "Software",
       status: "In development",
+      progress: 40,
       stack: ["Python", "OCR", "LLM APIs", "Ollama"],
       description:
         "Privacy-first AI desktop assistant that reads a chosen window, redacts sensitive data on-device, and gives real-time suggestions from Claude, ChatGPT, or local models.",
@@ -178,6 +184,7 @@ const PORTFOLIO = {
       name: "2D Farming & Town-Builder RPG",
       category: "Game Dev",
       status: "In development",
+      progress: 20,
       stack: ["C++", "Godot Engine", "Pixel Art"],
       description:
         "2D pixel-art farming and town-building RPG with entity systems and game-state management.",
@@ -193,6 +200,7 @@ const PORTFOLIO = {
       name: "Custom PC Builds",
       category: "Hardware",
       status: "25+ systems",
+      // no progress bar: it's a running count, not something that finishes
       stack: ["Hardware", "OS Setup", "Troubleshooting"],
       description:
         "Built and advised on 25+ custom PCs, from component selection through OS setup and troubleshooting.",

@@ -525,6 +525,43 @@ a.toggle:hover span:first-child {
   color: var(--muted);
 }
 
+/* Progress bar, sits right above the Details button.
+   margin-top: auto on the bar (instead of the button) pins both to the
+   bottom, so bars line up across a row the same way the buttons do */
+.progress {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress + .toggle {
+  margin-top: 0;
+}
+
+/* "PROGRESS ... 60%" in the same small mono style as the category row */
+.progress__label {
+  display: flex;
+  justify-content: space-between;
+  font: 500 12px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.progress__track {
+  height: 6px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
 /* sub-cards inside a project's Details (e.g. the homelab's pieces) */
 .card__parts {
   display: grid;
