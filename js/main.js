@@ -82,16 +82,20 @@
   // Progress bar near the bottom of a project card, from
   // progress: 0-100 in data.js. No progress field = no bar.
   // Numbers outside 0-100 get clamped so a typo can't break the layout.
+  // stage: "..." is the short note on the left of the bar (where it's at),
+  // and falls back to plain "Progress" if a project doesn't have one.
   const progressBar = (p) => {
     if (typeof p.progress !== "number") return "";
 
     const pct = Math.max(0, Math.min(100, Math.round(p.progress)));
+    const stage = p.stage || "Progress";
 
     return `
       <div class="progress" role="progressbar" aria-label="${esc(p.name)} progress"
-           aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"
+           aria-valuetext="${pct}%, ${esc(stage)}">
         <div class="progress__label">
-          <span>Progress</span><span>${pct}%</span>
+          <span class="progress__stage">${esc(stage)}</span><span>${pct}%</span>
         </div>
         <div class="progress__track">
           <div class="progress__fill" style="width: ${pct}%"></div>

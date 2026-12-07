@@ -90,8 +90,9 @@ const PORTFOLIO = {
   // That puts a GitHub link in the card's Details and takes the repo out
   // of the Public repos section so it isn't listed twice.
   //
-  // progress: 0-100 draws a bar above the Details button. Leave it out
-  // and the card just has no bar.
+  // progress: 0-100 draws a bar above the Details button, and
+  // stage: "..." is a few words on where it's at, shown next to it.
+  // Leave progress out and the card just has no bar.
   //
   // A bigger project can have parts: [...] (name, description, stack,
   // details). Each one shows as its own small card inside Details.
@@ -104,6 +105,7 @@ const PORTFOLIO = {
       category: "Infrastructure",
       status: "Running",
       progress: 100,   // complete, still adding to it
+      stage: "Complete, still expanding",
       stack: ["Proxmox", "Docker", "Tailscale", "Linux"],
       description:
         "Proxmox host running 5+ concurrent services, reached through a VPS relay that hides the home IP.",
@@ -152,6 +154,7 @@ const PORTFOLIO = {
       category: "Software",
       status: "In development",
       progress: 80,
+      stage: "Working, awaiting full launch",
       stack: ["JavaScript", "Cloudflare Pages", "D1 (SQL)", "Stripe", "Gemini API"],
       description:
         "Online storefront and seller studio for a thrift and vintage boutique, with 80+ API endpoints on Cloudflare Pages, D1, and R2.",
@@ -168,6 +171,7 @@ const PORTFOLIO = {
       category: "Software",
       status: "In development",
       progress: 40,
+      stage: "Early phases in development",
       stack: ["Python", "OCR", "LLM APIs", "Ollama"],
       description:
         "Privacy-first AI desktop assistant that reads a chosen window, redacts sensitive data on-device, and gives real-time suggestions from Claude, ChatGPT, or local models.",
@@ -185,6 +189,7 @@ const PORTFOLIO = {
       category: "Game Dev",
       status: "In development",
       progress: 20,
+      stage: "Early development",
       stack: ["C++", "Godot Engine", "Pixel Art"],
       description:
         "2D pixel-art farming and town-building RPG with entity systems and game-state management.",

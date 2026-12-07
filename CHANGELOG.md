@@ -6,7 +6,7 @@ Newest first. Add a line here whenever something changes on the site.
 ## Dec 7, 2026
 
 - New Software project card, placed after the Homelab
-- Project cards can show a progress bar above the Details button, set with `progress: 0-100` in `data.js`
+- Project cards can show a progress bar above the Details button, with a short stage note, set with `progress: 0-100` and `stage` in `data.js`
 
 
 ## Nov 4, 2026

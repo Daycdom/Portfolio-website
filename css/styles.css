@@ -549,6 +549,15 @@ a.toggle:hover span:first-child {
   color: var(--muted);
 }
 
+/* stage note stays on one line so every bar sits at the same height;
+   anything too long gets "..." instead of wrapping */
+.progress__stage {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-right: 12px;
+}
+
 .progress__track {
   height: 6px;
   background: var(--accent-soft);
