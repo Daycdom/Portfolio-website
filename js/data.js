@@ -147,20 +147,20 @@ const PORTFOLIO = {
       ],
     },
 
-    // Repo is private, so no repo: line. Checkout stays off until the
-    // shop is fully in use, hence "In development".
+    // Repo is private, so no repo: line. Launched Dec 2026, so it's
+    // marked Running at 100% like the homelab.
     {
       name: "Monique's Boutique",
       category: "Software",
-      status: "In development",
-      progress: 80,
-      stage: "Working, awaiting full launch",
+      status: "Running",
+      progress: 100,
+      stage: "Launched and running",
       stack: ["JavaScript", "Cloudflare Pages", "D1 (SQL)", "Stripe", "Gemini API"],
       description:
         "Online storefront and seller studio for a thrift and vintage boutique, with 80+ API endpoints on Cloudflare Pages, D1, and R2.",
       details: [
         "Fills in listing details from the cover photo with Gemini AI autofill, run server-side so the key never reaches the browser.",
-        "Handles orders end to end with Stripe Checkout, automatic USPS labels through Shippo, offers, holds, and returns, all off until the owner approves.",
+        "Handles orders end to end with Stripe Checkout, automatic USPS labels through Shippo, offers, holds, and returns, each switched on as the owner needs.",
         "Protects the studio with optional authenticator two-step sign-in, a strict Content-Security-Policy, and weekly dependency and security checks.",
       ],
       links: [],

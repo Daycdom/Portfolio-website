@@ -3,6 +3,11 @@
 Newest first. Add a line here whenever something changes on the site.
 
 
+## Dec 25, 2026
+
+- Software project card marked as launched and running (100%)
+
+
 ## Dec 7, 2026
 
 - New Software project card, placed after the Homelab
