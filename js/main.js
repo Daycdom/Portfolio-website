@@ -195,10 +195,20 @@
 
               ${progressBar(p)}
 
-              ${hasMore ? `
-                <button class="toggle" aria-expanded="false" aria-controls="${id}">
-                  <span>Details</span><span class="toggle__icon" aria-hidden="true">+</span>
-                </button>` : ""}
+              <!-- bottom row: Details on the left, the quick link to a live
+                   site (site: "https://..." in data.js) on the right -->
+              ${hasMore || p.site ? `
+                <div class="card__foot">
+                  ${hasMore ? `
+                    <button class="toggle" aria-expanded="false" aria-controls="${id}">
+                      <span>Details</span><span class="toggle__icon" aria-hidden="true">+</span>
+                    </button>` : ""}
+
+                  ${p.site ? `
+                    <a class="quick-link" href="${esc(p.site)}" target="_blank" rel="noopener">
+                      Visit site <span aria-hidden="true">↗</span>
+                    </a>` : ""}
+                </div>` : ""}
             </article>`;
           })}
         </div>
@@ -380,7 +390,7 @@
   // its own and the rest stay the size they were.
   const projectCards = [...document.querySelectorAll("#project-cards > .card")];
   const anyOpen = () => projectCards.some((c) =>
-    c.querySelector(":scope > button.toggle")?.getAttribute("aria-expanded") === "true");
+    c.querySelector(":scope > .card__foot > button.toggle")?.getAttribute("aria-expanded") === "true");
 
   document.querySelectorAll("button.toggle").forEach((btn) => {
     btn.addEventListener("click", () => {

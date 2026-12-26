@@ -6,6 +6,7 @@ Newest first. Add a line here whenever something changes on the site.
 ## Dec 25, 2026
 
 - Software project card marked as launched and running (100%)
+- Project cards can show a "Visit site" button next to Details, set with `site` in `data.js`
 
 
 ## Dec 7, 2026

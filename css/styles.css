@@ -535,8 +535,42 @@ a.toggle:hover span:first-child {
   gap: 6px;
 }
 
-.progress + .toggle {
+.progress + .card__foot {
   margin-top: 0;
+}
+
+/* bottom row of a project card: Details on the left, quick link on the
+   right. It takes over the margin-top: auto job from the Details button
+   so the row still lines up along the bottom of every card */
+.card__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.card__foot .toggle {
+  margin-top: 0;
+}
+
+/* "Visit site" pill for projects that are live somewhere.
+   Same mono text as Details, outlined so it reads as a button */
+.quick-link {
+  /* the negative top/bottom margin keeps the pill from making this row
+     taller than a plain Details row, so bars still line up across cards */
+  margin: -5px 0 -5px auto;
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font: 500 13px var(--font-mono);
+  color: var(--accent);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.quick-link:hover {
+  background: var(--accent);
+  color: var(--surface);
 }
 
 /* "PROGRESS ... 60%" in the same small mono style as the category row */
@@ -603,7 +637,7 @@ a.toggle:hover span:first-child {
 
 /* a project with sub-cards takes the full row while it's open,
    so the sub-cards have room to sit side by side */
-#project-cards > .card:has(.card__parts):has(> button.toggle[aria-expanded="true"]) {
+#project-cards > .card:has(.card__parts):has(> .card__foot > button.toggle[aria-expanded="true"]) {
   grid-column: 1 / -1;
 }
 

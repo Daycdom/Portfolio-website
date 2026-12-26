@@ -90,6 +90,9 @@ const PORTFOLIO = {
   // That puts a GitHub link in the card's Details and takes the repo out
   // of the Public repos section so it isn't listed twice.
   //
+  // site: "https://..." adds a "Visit site" button next to Details,
+  // for projects that are live somewhere.
+  //
   // progress: 0-100 draws a bar above the Details button, and
   // stage: "..." is a few words on where it's at, shown next to it.
   // Leave progress out and the card just has no bar.
@@ -155,6 +158,7 @@ const PORTFOLIO = {
       status: "Running",
       progress: 100,
       stage: "Launched and running",
+      site: "https://www.moniques-boutique.com",   // "Visit site" button on the card
       stack: ["JavaScript", "Cloudflare Pages", "D1 (SQL)", "Stripe", "Gemini API"],
       description:
         "Online storefront and seller studio for a thrift and vintage boutique, with 80+ API endpoints on Cloudflare Pages, D1, and R2.",
