@@ -158,7 +158,7 @@ const PORTFOLIO = {
       status: "Running",
       progress: 100,
       stage: "Launched and running",
-      site: "https://www.moniques-boutique.com",   // "Visit site" button on the card
+      site: "https://moniques-boutique.com",   // "Visit site" button on the card
       stack: ["JavaScript", "Cloudflare Pages", "D1 (SQL)", "Stripe", "Gemini API"],
       description:
         "Online storefront and seller studio for a thrift and vintage boutique, with 80+ API endpoints on Cloudflare Pages, D1, and R2.",
